@@ -1,0 +1,70 @@
+{
+  "manifestVersion": 2,
+  "id": "prompt-enhance",
+  "name": "提示词增强",
+  "version": "0.3.0",
+  "description": "把草稿改写成清晰、高执行力的 AI 提示词：金属灰科技风侧边栏，支持 5 栏风格、1-5 档优化强度、内置加密密钥设置与一键稳定复制。",
+  "author": {
+    "name": "fjdaj0419",
+    "url": "https://github.com/fjdaj0419"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/fjdaj0419/orca-prompt-enhance",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "提示词增强插件在 Orca 右侧栏的金属灰科技风界面，支持 5 栏风格切换、1-5 档优化强度调节、内置密钥设置与一键稳定复制。"
+  },
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "prompt-enhance",
+        "title": "提示词增强",
+        "icon": "zap",
+        "entry": "panel/index.html"
+      }
+    ],
+    "settings": [
+      {
+        "key": "model",
+        "title": "模型",
+        "description": "OpenAI 兼容接口的模型名。",
+        "type": "string",
+        "default": "deepseek-chat"
+      },
+      {
+        "key": "baseUrl",
+        "title": "API 地址",
+        "description": "OpenAI 兼容接口的根地址，例如 https://api.deepseek.com。",
+        "type": "string",
+        "default": "https://api.deepseek.com"
+      },
+      {
+        "key": "temperature",
+        "title": "温度",
+        "description": "越低越稳定，0 到 1.5。",
+        "type": "number",
+        "default": 0.3,
+        "minimum": 0,
+        "maximum": 1.5
+      },
+      {
+        "key": "systemPrompt",
+        "title": "自定义系统提示词",
+        "description": "留空使用内置默认模板，填写后作为「默认」栏的系统提示词。",
+        "type": "string",
+        "multiline": true,
+        "default": ""
+      }
+    ]
+  },
+  "capabilities": [
+    { "kind": "settings:own" },
+    { "kind": "secrets:own" }
+  ]
+}
